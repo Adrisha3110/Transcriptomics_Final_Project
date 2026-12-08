@@ -992,6 +992,6 @@ writeLines(
   capture.output(sessionInfo()),
   file.path(
     project_root,
-    "results/role_c/sessionInfo_Role_C.txt"
+    "results/role_c/session_info_role_c.txt"
   )
 )

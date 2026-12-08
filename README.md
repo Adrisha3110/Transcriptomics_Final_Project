@@ -19,16 +19,22 @@ We are reproducing the PBMC1 pseudo-bulk RNA-seq analysis from You et al. (2023)
 ```
 Transcriptomics_Final_Project/
 ├── scripts/
-│   ├── 00_download_inputs.R       # downloads authors' data and voomByGroup.R (pinned commit)
-│   ├── 01_prepare_data.R          # Role A: NK counts, sample filtering, gene filtering, TMM
-│   ├── 02_explore_variability.R   # Role A: MDS, BCV, voom / voomQWB / voomByGroup trends
-│   ├── 03_filter_sensitivity.R    # Role A: gene filtering sensitivity analysis
-│   └── 04_de_analysis.R           # Role B: five DE methods, result tables, Fig. 5a
+│   ├── 00_download_inputs.R       # Downloads authors' data and voomByGroup.R (pinned commit)
+│   ├── 01_prepare_data.R          # NK counts, sample filtering, gene filtering, TMM
+│   ├── 02_explore_variability.R   # MDS, BCV, voom / voomQWB / voomByGroup trends
+│   ├── 03_filter_sensitivity.R    # Gene filtering sensitivity analysis
+│   ├── 04_de_analysis.R           # Five DE methods, result tables, Fig. 5a
+│   ├── 04_role_c_validation.R     # Independent validation, Venn, GO and comparison
+│   └── 04_role_c_validation.Rmd   # Reproducible validation and enrichment workflow
 ├── results/
-│   ├── pbmc1_nk_tmm.rds           # Role A: processed DGEList (input for Roles B and C)
-│   ├── ...                        # Role A tables and figures
-│   ├── filter_sensitivity/        # Role A sensitivity results
-│   └── role_b/                    # Role B outputs
+│   ├── pbmc1_nk_tmm.rds           # Processed TMM-normalized DGEList
+│   ├── ...                        # Data preparation tables and figures
+│   ├── filter_sensitivity/        # Filtering sensitivity results
+│   ├── role_b/                    # Differential expression results
+│   └── role_c/                    # Validation and biological interpretation
+│       ├── figures/               # Fig. S9a and adapted Fig. 5b
+│       ├── tables/                # Validation, GO and comparison tables
+│       └── sessionInfo_role_c.txt  # Software versions
 └── README.md
 ```
 
@@ -43,7 +49,9 @@ The `data/` folder is **not** stored in this repository. It is recreated by runn
    3. `scripts/02_explore_variability.R`
    4. `scripts/03_filter_sensitivity.R`
    5. `scripts/04_de_analysis.R`
+   6. `scripts/04_role_c_validation.R`
 3. Required R packages: `SummarizedExperiment`, `limma`, `edgeR`, `statmod`, `ggplot2` (and `org.Hs.eg.db` for GO analysis).
+4. The validation workflow is also available as an R Markdown document: `scripts/04_role_c_validation.Rmd`.
 
 ## Workflow
 
@@ -150,7 +158,7 @@ All five methods achieved **100% gene-level agreement** between the primary and 
 
 These findings support the original observation that accounting for group-specific variability can increase DE gene detection.
 
-### Functional enrichment analysis (Fig. 5b)
+### Functional enrichment analysis (adapted Fig. 5b)
 
 ![GO enrichment](results/role_c/figures/Figure_5b_GO.png)
 
@@ -187,7 +195,7 @@ The statistical findings of You et al. (2023) were largely reproduced, including
 - [GO enrichment summary](results/role_c/tables/GO_enrichment_summary.csv)
 - [All result tables](results/role_c/tables/)
 - [Figures (PNG and PDF)](results/role_c/figures/)
-- [Software session information](results/role_c/sessionInfo_Role_C.txt)
+- [Software session information](results/role_c/sessionInfo_role_c.txt)
 
 ---
 
@@ -200,7 +208,13 @@ The statistical findings of You et al. (2023) were largely reproduced, including
 | edgeR | 3.36.0 | 4.6.3 |
 | ggplot2 | 3.3.5 | 4.0.0 |
 
-Full session information: `results/session_info_role_a.txt` and `results/role_b/session_info_role_b.txt`.
+**Full session information:**
+
+- [Data preparation](results/session_info_role_a.txt)
+
+- [Differential expression analysis](results/role_b/session_info_role_b.txt)
+
+- [Independent validation and enrichment](results/role_c/sessionInfo_role_c.txt)
 
 ## Project status
 
@@ -208,5 +222,5 @@ Full session information: `results/session_info_role_a.txt` and `results/role_b/
 | --- | --- |
 | Role A: data preparation and exploration | Done |
 | Role B: differential expression | Done |
-| Role C: validation, Venn, GO, comparison | In progress |
+| Role C: validation, Venn, GO, comparison | Done |
 | Report and presentation | To do |
