@@ -1,0 +1,7 @@
+"method","Down","Up","Total","Paper"
+"edgeR_LRT",303,369,672,664
+"edgeR_QL",160,243,403,403
+"voom",211,242,453,453
+"voomQWB",327,392,719,719
+"voomByGroup",402,478,880,880
+"edgeR_QL_v4",179,262,441,NA
