@@ -33,7 +33,7 @@ Transcriptomics_Final_Project/
 │   └── role_c/                    # Validation and biological interpretation
 │       ├── figures/               # Fig. S9a and adapted Fig. 5b
 │       ├── tables/                # Validation, GO and comparison tables
-│       └── sessionInfo_role_c.txt  # Software versions
+│       └── session_info_role_c.txt  # Software versions
 └── README.md
 ```
 
@@ -194,7 +194,7 @@ The statistical findings of You et al. (2023) were largely reproduced, including
 - [GO enrichment summary](results/role_c/tables/GO_enrichment_summary.csv)
 - [All result tables](results/role_c/tables/)
 - [Figures (PNG and PDF)](results/role_c/figures/)
-- [Software session information](results/role_c/sessionInfo_role_c.txt)
+- [Software session information](results/role_c/session_info_role_c.txt)
 
 ---
 
@@ -213,7 +213,7 @@ The statistical findings of You et al. (2023) were largely reproduced, including
 
 - [Differential expression analysis](results/role_b/session_info_role_b.txt)
 
-- [Independent validation and enrichment](results/role_c/sessionInfo_role_c.txt)
+- [Independent validation and enrichment](results/role_c/session_info_role_c.txt)
 
 ## Project status
 
