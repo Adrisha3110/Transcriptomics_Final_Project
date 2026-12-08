@@ -24,8 +24,7 @@ Transcriptomics_Final_Project/
 │   ├── 02_explore_variability.R   # MDS, BCV, voom / voomQWB / voomByGroup trends
 │   ├── 03_filter_sensitivity.R    # Gene filtering sensitivity analysis
 │   ├── 04_de_analysis.R           # Five DE methods, result tables, Fig. 5a
-│   ├── 04_role_c_validation.R     # Independent validation, Venn, GO and comparison
-│   └── 04_role_c_validation.Rmd   # Reproducible validation and enrichment workflow
+│   ├── 05_validation.R            # Independent validation, Venn, GO and comparison
 ├── results/
 │   ├── pbmc1_nk_tmm.rds           # Processed TMM-normalized DGEList
 │   ├── ...                        # Data preparation tables and figures
@@ -49,9 +48,9 @@ The `data/` folder is **not** stored in this repository. It is recreated by runn
    3. `scripts/02_explore_variability.R`
    4. `scripts/03_filter_sensitivity.R`
    5. `scripts/04_de_analysis.R`
-   6. `scripts/04_role_c_validation.R`
+   6. `scripts/05_validation.R`
 3. Required R packages: `SummarizedExperiment`, `limma`, `edgeR`, `statmod`, `ggplot2` (and `org.Hs.eg.db` for GO analysis).
-4. The validation workflow is also available as an R Markdown document: `scripts/04_role_c_validation.Rmd`.
+4. The validation workflow is also available as an R Markdown document: `scripts/05_validation.Rmd`.
 
 ## Workflow
 
@@ -119,9 +118,9 @@ The HC and Moderate BCVs reproduce the paper. The Asymptomatic BCV differs, most
 
 ## Role C: Validation and interpretation (Chinazo)
 
-**Script:** `scripts/04_role_c_validation.R`
+**Script:** `scripts/05_validation.R`
 
-**R Markdown:** `scripts/04_role_c_validation.Rmd`
+**R Markdown:** `scripts/05_validation.Rmd`
 
 **Inputs:** TMM-normalized pseudo-bulk dataset and primary DE results.
 
