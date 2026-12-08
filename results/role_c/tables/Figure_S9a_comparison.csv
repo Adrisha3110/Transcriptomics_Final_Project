@@ -1,0 +1,5 @@
+"Finding","Published","Reproduced","Agreement"
+"Shared by all four methods",356,356,"Match"
+"voom genes missed by voomQWB",0,0,"Match"
+"voom genes missed by voomByGroup",0,0,"Match"
+"voomQWB genes missed by voomByGroup",1,1,"Match"

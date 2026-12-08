@@ -1,0 +1,6 @@
+"Method","Upregulated","Mapped","Unmapped"
+"edgeR_LRT",369,356,13
+"edgeR_QL",243,233,10
+"voom",242,231,11
+"voomQWB",392,377,15
+"voomByGroup",478,460,18

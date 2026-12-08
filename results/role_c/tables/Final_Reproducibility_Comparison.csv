@@ -1,0 +1,6 @@
+"Method","Published_DE","Role_B_DE","Role_C_DE","Gene_agreement_percent","Difference","Published_count_agreement"
+"edgeR_LRT",664,672,672,100,8,"Discrepancy"
+"edgeR_QL",403,403,403,100,0,"Exact match"
+"voom",453,453,453,100,0,"Exact match"
+"voomQWB",719,719,719,100,0,"Exact match"
+"voomByGroup",880,880,880,100,0,"Exact match"

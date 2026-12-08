@@ -1,0 +1,6 @@
+"Method","GO_ID","Pathway","Background_genes","DE_genes","P_value","Significant"
+"edgeR_LRT","GO:0060333","type II interferon-mediated signaling pathway",20,3,0.0422106643571671,"No"
+"edgeR_QL","GO:0060333","type II interferon-mediated signaling pathway",20,2,0.0930853184024663,"No"
+"voom","GO:0060333","type II interferon-mediated signaling pathway",20,1,0.405066445526195,"No"
+"voomQWB","GO:0060333","type II interferon-mediated signaling pathway",20,2,0.202671702405765,"No"
+"voomByGroup","GO:0060333","type II interferon-mediated signaling pathway",20,4,0.016850630801696,"No"

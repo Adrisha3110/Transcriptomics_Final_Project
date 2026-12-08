@@ -111,11 +111,83 @@ The HC and Moderate BCVs reproduce the paper. The Asymptomatic BCV differs, most
 
 ## Role C: Validation and interpretation (Chinazo)
 
-*In progress.* Planned outputs:
-- Independent re-run of key DE steps to validate Role B's results
-- Venn diagram of DE gene overlap (Fig. S9a; paper: 356 genes shared)
-- GO enrichment of upregulated genes with `goana()` (Fig. 5b; paper: interferon-gamma-mediated signaling pathway significant only with voomByGroup)
-- Comparison table of all reproduced results vs the paper
+**Script:** `scripts/04_role_c_validation.R`
+
+**R Markdown:** `scripts/04_role_c_validation.Rmd`
+
+**Inputs:** TMM-normalized pseudo-bulk dataset and primary DE results.
+
+**Outputs:** `results/role_c/`
+
+### Methods
+
+- Independently validated all five DE methods using 9,234 genes and 15 samples (Asymptomatic vs HC; BH-adjusted p < 0.05).
+- Compared DE gene counts, identities and regulation directions.
+- Evaluated DE gene overlap across four methods (Fig. S9a).
+- Mapped 9,022 genes to Entrez IDs (97.7%) using `org.Hs.eg.db`.
+- Performed GO enrichment using `goana()` on upregulated genes, with mapped genes as the background.
+
+### Independent validation vs published results
+
+| Method | Published | Primary | Independent | Difference |
+|---|---:|---:|---:|---:|
+| voomByGroup | 880 | 880 | 880 | 0 |
+| voomQWB | 719 | 719 | 719 | 0 |
+| edgeR LRT | 664 | 672 | 672 | +8 |
+| voom | 453 | 453 | 453 | 0 |
+| edgeR QL (legacy) | 403 | 403 | 403 | 0 |
+
+All five methods achieved **100% gene-level agreement** between the primary and independently reproduced analyses. Four methods exactly matched the published DE counts, while edgeR LRT differed by eight genes (1.2%).
+
+### DE gene overlap (Fig. S9a)
+
+![Venn diagram](results/role_c/figures/Figure_S9a_Venn.png)
+
+- **356 DE genes** were shared across all four methods, matching the original study.
+- voomByGroup uniquely identified 160 DE genes.
+- Both voomQWB and voomByGroup detected all genes identified by standard voom.
+- voomByGroup detected all but one gene identified by voomQWB.
+
+These findings support the original observation that accounting for group-specific variability can increase DE gene detection.
+
+### Functional enrichment analysis (Fig. 5b)
+
+![GO enrichment](results/role_c/figures/Figure_5b_GO.png)
+
+| Method | Enriched GO processes | IFN-gamma p-value |
+|---|---:|---:|
+| voomByGroup | 295 | 0.01685 |
+| voomQWB | 171 | 0.20267 |
+| edgeR LRT | 167 | 0.04221 |
+| voom | 156 | 0.40507 |
+| edgeR QL | 153 | 0.09309 |
+
+At a nominal p-value threshold of 0.01, voomByGroup identified the highest number of enriched biological processes. Response to interferon-beta showed the strongest enrichment among the plotted terms, consistent with antiviral immune responses. However, interferon-gamma-mediated signaling (GO:0060333) did not reach the original significance threshold.
+
+### Discrepancies and limitations
+
+- Software version differences may have contributed to the edgeR LRT discrepancy.
+- GO annotation versions and background gene selection may have influenced enrichment results.
+- A total of 212 unmapped genes were excluded from GO enrichment.
+- The single severe COVID-19 sample was excluded.
+- GO enrichment was evaluated using nominal p-values.
+
+The exact causes of the observed discrepancies remain unconfirmed.
+
+### Conclusion
+
+The statistical findings of You et al. (2023) were largely reproduced, including the major DE gene overlap patterns. However, the biological findings were partially reproduced because interferon-gamma-mediated signaling did not reach the original significance threshold.
+
+### Output files
+
+- [Independent validation summary](results/role_c/tables/validation_summary.csv)
+- [Final reproducibility comparison](results/role_c/tables/Final_Reproducibility_Comparison.csv)
+- [Venn diagram comparison](results/role_c/tables/Figure_S9a_comparison.csv)
+- [Interferon-gamma comparison](results/role_c/tables/Interferon_gamma_comparison.csv)
+- [GO enrichment summary](results/role_c/tables/GO_enrichment_summary.csv)
+- [All result tables](results/role_c/tables/)
+- [Figures (PNG and PDF)](results/role_c/figures/)
+- [Software session information](results/role_c/sessionInfo_Role_C.txt)
 
 ---
 

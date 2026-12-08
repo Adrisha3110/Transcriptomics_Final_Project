@@ -1,0 +1,6 @@
+"Method","Genes_compared","Role_B_DE","Role_C_DE","Matching_genes","Discordant_genes","Agreement_percent"
+"edgeR_LRT",9234,672,672,9234,0,100
+"edgeR_QL",9234,403,403,9234,0,100
+"voom",9234,453,453,9234,0,100
+"voomQWB",9234,719,719,9234,0,100
+"voomByGroup",9234,880,880,9234,0,100
